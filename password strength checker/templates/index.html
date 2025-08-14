@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #555;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .weak { background: #ffdddd; color: #a00; }
+        .moderate { background: #fff4cc; color: #a60; }
+        .strong { background: #ddffdd; color: #0a0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔒 Password Strength Checker</h2>
+        <form method="POST">
+            <input type="password" name="password" placeholder="Enter password">
+            <button type="submit">Check</button>
+        </form>
+
+        {% if analysis %}
+            {% set css_class = "weak" if analysis.strength == "Weak" else ("moderate" if analysis.strength == "Moderate" else "strong") %}
+            <div class="result {{ css_class }}">
+                <strong>Strength:</strong> {{ analysis.strength }}<br>
+                Length: {{ analysis.length }}<br>
+                Uppercase: {{ "✔" if analysis.has_upper else "✘" }} |
+                Lowercase: {{ "✔" if analysis.has_lower else "✘" }} |
+                Digit: {{ "✔" if analysis.has_digit else "✘" }} |
+                Special: {{ "✔" if analysis.has_special else "✘" }}<br>
+                Common: {{ "⚠️ Yes" if analysis.is_common else "✅ No" }}<br>
+                Repeated: {{ "⚠️ Yes" if analysis.has_repeated_chars else "✅ No" }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
